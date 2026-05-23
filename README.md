@@ -1,6 +1,15 @@
 # Customer Statement
 A NetSuite customization that generates detailed customer statements, showing invoice installments, applied payments, and outstanding balances, all rendered as a formatted PDF.
 
+
+
+![NetSuite](https://img.shields.io/badge/NetSuite-FF0000?logo=oracle&logoColor=white)
+![SuiteScript](https://img.shields.io/badge/SuiteScript-2.1-FF0000?logo=oracle&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![PDF](https://img.shields.io/badge/Advanced%20PDF%20Template-FF0000?logo=adobeacrobatreader&logoColor=white)
+![Suitelet](https://img.shields.io/badge/Suitelet-blue)
+![SuiteQL](https://img.shields.io/badge/SuiteQL-blue)
+
 ## Components
 
 1. **Customer Statement UI Suitelet**\
