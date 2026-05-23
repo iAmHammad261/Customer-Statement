@@ -1,0 +1,274 @@
+<?xml version="1.0"?>
+<!DOCTYPE pdf PUBLIC "-//big.faceless.org//report" "report-1.1.dtd">
+<pdfset>
+<#if myRefinedData?? && myRefinedData.list?? && myRefinedData.list?size != 0>
+    <pdf>
+        <head>
+            <link name="NotoSans" type="font" subtype="truetype"
+                src="${nsfont.NotoSans_Regular}"
+                src-bold="${nsfont.NotoSans_Bold}"
+                src-italic="${nsfont.NotoSans_Italic}"
+                src-bolditalic="${nsfont.NotoSans_BoldItalic}"
+                bytes="2" />
+            <style type="text/css">
+                * {
+                    font-family: NotoSans, sans-serif;
+                    font-size: 8pt;
+                }
+
+                /* ── Title ── */
+                .report-title {
+                    font-size: 16pt;
+                    font-weight: bold;
+                    text-align: center;
+                    color: #2e2e2e;
+                }
+                .dummy-label {
+                    font-size: 7pt;
+                    text-align: center;
+                    color: #cc0000;
+                    font-style: italic;
+                    margin-bottom: 10px;
+                }
+
+                /* ── Invoice Meta ── */
+                .meta-table {
+                    width: 100%;
+                    margin-bottom: 12px;
+                }
+                .meta-table td {
+                    font-size: 8pt;
+                    padding: 2px 4px;
+                }
+                .meta-label {
+                    font-weight: bold;
+                    color: #3a3a3a;
+                    width: 12%;
+                }
+                .meta-value {
+                    width: 38%;
+                    color: #555555;
+                }
+
+                /* ── Main Table ── */
+                .main-table {
+                    width: 100%;
+                    border-collapse: collapse;
+                }
+
+                /* Header row — center aligned */
+                .th-installment {
+                    background-color: #4a4a4a;
+                    color: #ffffff;
+                    font-weight: bold;
+                    font-size: 7.5pt;
+                    padding: 5px 8px;
+                    border: 0.5px solid #2e2e2e;
+                    text-align: center;
+                }
+
+                /* FIX 1: Header row — right aligned (for amount columns) */
+                .th-installment-right {
+                    background-color: #4a4a4a;
+                    color: #ffffff;
+                    font-weight: bold;
+                    font-size: 7.5pt;
+                    padding: 5px 8px;
+                    border: 0.5px solid #2e2e2e;
+                    text-align: right;
+                }
+
+                /* Alternating installment group row colors */
+                .tr-group-even { background-color: #e0e0e0; }
+                .tr-group-odd  { background-color: #f5f5f5; }
+
+                /* Installment cells (left side) */
+                .td-installment-center {
+                    padding: 4px 6px;
+                    border: 0.5px solid #b0b0b0;
+                    /* font-weight: bold; */
+                    color: #2e2e2e;
+                    font-size: 8pt;
+                    vertical-align: middle;
+                    text-align: center;
+                }
+                .td-installment-right {
+                    padding: 4px 6px;
+                    border: 0.5px solid #b0b0b0;
+                    /* font-weight: bold; */
+                    color: #2e2e2e;
+                    font-size: 8pt;
+                    vertical-align: middle;
+                    text-align: right;
+                }
+
+                /* Payment detail cells (right side) */
+                .td-payment-center {
+                    padding: 3px 6px;
+                    border: 0.5px solid #d4d4d4;
+                    font-size: 7.5pt;
+                    color: #444444;
+                    vertical-align: middle;
+                    text-align: center;
+                }
+                .td-payment-right {
+                    padding: 3px 6px;
+                    border: 0.5px solid #d4d4d4;
+                    font-size: 7.5pt;
+                    color: #444444;
+                    vertical-align: middle;
+                    text-align: right;
+                }
+
+                /* No-payment row */
+                .td-no-payment {
+                    padding: 4px 6px;
+                    border: 0.5px solid #d4d4d4;
+                    font-size: 7.5pt;
+                    color: #999999;
+                    font-style: italic;
+                    text-align: center;
+                }
+
+                /* Status badges */
+                .status-paid    { color: #1a7a1a; font-weight: bold; }
+                .status-partial { color: #cc6600; font-weight: bold; }
+                .status-open    { color: #cc0000; font-weight: bold; }
+
+                /* Footer */
+                .footer-table { width: 100%; margin-top: 14px; }
+                .footer-label { font-weight: bold; font-size: 8pt; color: #3a3a3a; text-align: right; padding: 3px 6px; }
+                .footer-value { font-size: 8pt; text-align: right; padding: 3px 6px;  width: 16%; color: #555555; }
+                .footer-total-label { font-weight: bold; font-size: 9pt; color: #2e2e2e; text-align: right; padding: 4px 6px; }
+                .footer-total-value { font-weight: bold; font-size: 9pt; color: #2e2e2e; text-align: right; padding: 4px 6px;  width: 16%; }
+            </style>
+        </head>
+
+        <!-- FIX 2: Use explicit dimensions for reliable landscape rendering -->
+        <body size="11in 8.5in" margin="15mm 15mm 20mm 15mm">
+
+            <!-- ══════════════════════════════════════════ -->
+            <!--                   TITLE                    -->
+            <!-- ══════════════════════════════════════════ -->
+            <p class="report-title">DUMMY CUSTOMER STATEMENT</p>
+
+            <!-- ══════════════════════════════════════════ -->
+            <!--              INVOICE META INFO             -->
+            <!-- ══════════════════════════════════════════ -->
+            <table class="meta-table">
+    <tr>
+        <td class="meta-label" width="10%">Invoice #</td>
+        <td class="meta-value"  width="20%">${record.tranid!''}</td>
+        <td width="60%"></td>
+        <td class="meta-label" width="12%" style="text-align:right;">Customer</td>
+        <td class="meta-value" width="28%" style="text-align:right;">${record.entity!''}</td>
+    </tr>
+    <tr>
+        <td class="meta-label">Date</td>
+        <td class="meta-value">${record.trandate!''}</td>
+        <td></td>
+        <td class="meta-label" style="text-align:right;">Status</td>
+        <td class="meta-value" style="text-align:right;">${record.status!''}</td>
+    </tr>
+</table>
+
+            <!-- ══════════════════════════════════════════ -->
+            <!--               MAIN TABLE                   -->
+            <!-- ══════════════════════════════════════════ -->
+            <table class="main-table">
+
+                <!-- FIX 1: Amount headers now use th-installment-right -->
+                <tr>
+                    <td class="th-installment"       width="9%">Inst #</td>
+                    <td class="th-installment"       width="10%">Due Date</td>
+                    <td class="th-installment-right" width="12%">Orignal Amount</td>
+                    <td class="th-installment"       width="8%">Status</td>
+                    <td class="th-installment"       width="10%">Pay Date</td>
+                    <td class="th-installment"       width="11%">Payment #</td>
+                    <td class="th-installment-right" width="10%">Paid Amount</td>
+                   <td class="th-installment-right" width="9%">Remaining Amount</td>
+                </tr>
+
+                <!-- ── Loop over each installment ── -->
+                <#list myRefinedData.list as inst>
+
+                    <#assign groupClass = (inst?index % 2 == 0)?then('tr-group-even', 'tr-group-odd')>
+
+                    <#assign statusClass = "status-open">
+                    <#if inst.installment_status?lower_case == "paid">
+                        <#assign statusClass = "status-paid">
+                    <#elseif inst.installment_status?lower_case == "partial">
+                        <#assign statusClass = "status-partial">
+                    </#if>
+
+                    <#assign paymentCount = inst.payments?size>
+
+                    <#if paymentCount == 0>
+                        <tr class="${groupClass}">
+                            <td class="td-installment-center">${inst.installment_number}</td>
+                            <td class="td-installment-center">${inst.installment_date!''}</td>
+                            <td class="td-installment-right" align="right">${inst.original_installment_amount_formatted!''}</td>
+                            <!-- <td class="td-installment-right" align="right">${inst.remaining_installment_amount_formatted!''}</td> -->
+                            <td class="td-installment-center"><span class="${statusClass}">${inst.installment_status!''}</span></td>
+                            <td class="td-no-payment" colspan="3">— No payments recorded —</td>
+                        </tr>
+                    <#else>
+                        <#list inst.payments as pay>
+                            <tr class="${groupClass}">
+                                <#if pay?index == 0>
+                                    <td class="td-installment-center" rowspan="${paymentCount?c}">${inst.installment_number}</td>
+                                    <td class="td-installment-center" rowspan="${paymentCount?c}">${inst.installment_date!''}</td>
+                                    <td class="td-installment-right"  rowspan="${paymentCount?c}" align="right">${inst.original_installment_amount_formatted!''}</td>
+                                    <!-- <td class="td-installment-right"  rowspan="${paymentCount?c}" align="right">${inst.remaining_installment_amount_formatted!''}</td> -->
+                                    <td class="td-installment-center" rowspan="${paymentCount?c}"><span class="${statusClass}">${inst.installment_status!''}</span></td>
+                                </#if>
+                                <td class="td-payment-center">${pay.trandate!''}</td>
+                                <td class="td-payment-center">${pay.tranid!''}</td>
+                                <td class="td-payment-right" align="right">${pay.payment_amount_formatted!''}</td>
+                                  <#if pay?index == 0>
+                                <td class="td-installment-right" rowspan="${paymentCount?c}" align="right">${inst.remaining_installment_amount_formatted!''}</td>
+                                </#if>
+                            </tr>
+                        </#list>
+                    </#if>
+
+                </#list>
+
+            </table>
+
+            <!-- ══════════════════════════════════════════ -->
+            <!--              SUMMARY FOOTER                -->
+            <!-- ══════════════════════════════════════════ -->
+            <table class="footer-table">
+                <tr>
+                    <td width="80%"></td>
+                    <td class="footer-label" width="14%">Total Amount:</td>
+                    <td class="footer-value">${record.subtotal?string["#,##0.00"]}</td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td class="footer-label">Total Paid:</td>
+                    <td class="footer-value">${record.amountpaid?string["#,##0.00"]}</td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td class="footer-total-label">Balance Due:</td>
+                    <td class="footer-total-value">${record.amountremaining?string["#,##0.00"]}</td>
+                </tr>
+            </table>
+
+        </body>
+    </pdf>
+
+<#else>
+    <!-- FIX 3: Fallback body also uses correct landscape dimensions -->
+    <pdf>
+        <head></head>
+        <body size="11in 8.5in">
+            <p style="text-align:center; font-size:12pt; color:#cc0000; margin-top:40px;">
+                No installment data found for this invoice.
+            </p>
+        </body>
+    </pdf>
+</#if>
+</pdfset>
